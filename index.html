@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Connects — Cupid Land | Swipe, Spark &amp; Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Love Connects Cupid Land Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 27.5C16 27.5 4.5 19.8 4.5 11.4C4.5 7.6 7.5 4.5 11.2 4.5C13.5 4.5 15.1 5.7 16 7.2C16.9 5.7 18.5 4.5 20.8 4.5C24.5 4.5 27.5 7.6 27.5 11.4C27.5 19.8 16 27.5 16 27.5Z" fill="#9E1B32"/>
+            <path d="M23.5 6.5L28.5 1.5M28.5 1.5H24.5M28.5 1.5V5.5M8.5 21.5L3.5 26.5" stroke="#C59B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Love Connects</span>
+          <span class="brand-sub">Cupid Land</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#swipe-studio">Swipe Deck</a>
+        <a href="#explore-vibes">Explore by Vibe</a>
+        <a href="#vibe-matcher">Date Planner</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="inbox-trigger" id="openDrawerBtn" aria-label="Open Matches and Chat Drawer">
+          <span>Matches</span>
+          <span class="badge-count" id="matchBadgeCount">1</span>
+        </button>
+        <button class="btn btn-primary" data-open-modal="pass">Join Free</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero" id="swipe-studio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="dot"></span>
+            Swipe Right to Spark &bull; Love Wins All
+          </div>
+          <h1>Swipe with intention. Fall for the story.</h1>
+          <p class="hero-lead">
+            Experience <strong>Love Connects — Cupid Land</strong> right here. Drag cards or tap the action dock to spark real-time matches and unlock your 6-Heart Cupid Stamp reward.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-lg" data-open-modal="pass">
+              Create Your Profile
+            </button>
+            <a href="#explore-vibes" class="btn btn-outline btn-lg">
+              Browse Curated Singles
+            </a>
+          </div>
+
+          <div class="stamp-card" aria-label="Cupid Stamp Loyalty Card">
+            <div class="stamp-header">
+              <strong>Cupid’s 6-Heart Date Pass</strong>
+              <span class="stamp-status" id="stampCounter">1 / 6 Hearts</span>
+            </div>
+            <div class="stamp-row" id="stampRow"></div>
+            <p class="stamp-caption" id="stampCaption">
+              Send 5 more Cupid Arrows to unlock a complimentary priority Super Boost!
+            </p>
+          </div>
+        </div>
+
+       
+        <div class="hero-stage">
+          <div class="deck-aura" aria-hidden="true"></div>
+          <div class="deck-stack" id="deckStack">
+            <div class="card-shadow-back" aria-hidden="true"></div>
+            <div id="activeCardHost"></div>
+          </div>
+
+        
+          <div class="deck-controls" aria-label="Swipe controls">
+            <button class="control-btn rewind" id="btnRewind" title="Rewind (Backspace)" aria-label="Rewind previous profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="control-btn pass" id="btnPass" title="Nope (Left Arrow)" aria-label="Pass profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="control-btn super" id="btnSuper" title="Super Cupid Star (Up Arrow)" aria-label="Send Super Star">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </button>
+            <button class="control-btn cupid" id="btnLike" title="Like (Right Arrow)" aria-label="Like profile">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="deck-hint" id="deckFeedback">Tap play on any card to hear their spoken AI voice note</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="explore-section" id="explore-vibes">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Explore Cupid Land</span>
+          <h2>Filter singles by first-date energy</h2>
+          <p>Skip the guesswork—browse verified members ready for the exact kind of date you love most.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter profiles by date atmosphere">
+          <button class="filter-chip active" data-filter="all">All Sparks</button>
+          <button class="filter-chip" data-filter="foodie">Burgers &amp; Fries</button>
+          <button class="filter-chip" data-filter="coffee">Coffee &amp; Books</button>
+          <button class="filter-chip" data-filter="nightlife">Vinyl &amp; Cocktails</button>
+          <button class="filter-chip" data-filter="outdoors">Sunset &amp; Outdoors</button>
+          <button class="filter-chip" data-filter="creative">Craft &amp; Arts</button>
+        </div>
+
+        <div class="explore-grid" id="exploreGrid"></div>
+      </div>
+    </section>
+
+
+    <section class="vibe-section" id="vibe-matcher">
+      <div class="container vibe-container">
+        <div class="vibe-intro">
+          <span class="eyebrow">Cupid’s Date Concierge</span>
+          <h2>Pick a mood, unlock an instant icebreaker</h2>
+          <p>Choose your ideal atmosphere and copy the prompt straight into your match chat.</p>
+
+          <div class="vibe-selectors" role="group" aria-label="First date mood">
+            <button class="vibe-chip active" data-vibe="candlelight">Candlelight &amp; Vinyl</button>
+            <button class="vibe-chip" data-vibe="sunday">Sunday Espresso &amp; Bookshop</button>
+            <button class="vibe-chip" data-vibe="golden">Golden Hour Rooftop</button>
+            <button class="vibe-chip" data-vibe="gallery">Midnight Gallery Stroll</button>
+          </div>
+        </div>
+
+        <div class="vibe-result-card" id="vibeOutput"></div>
+      </div>
+    </section>
+
+
+    <section class="cta-banner">
+      <div class="container cta-inner">
+        <h2>Ready to let Cupid take the bow?</h2>
+        <p>Join our Founding Members cohort for priority profile verification, unlimited Cupid Arrows, and complimentary first-date lounge perks.</p>
+        <button class="btn btn-gold btn-lg" data-open-modal="pass">
+          Request Your Founding Invite
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Love Connects — Cupid Land</strong>
+        <p>Intentional romance in velvet crimson &amp; warm silk.</p>
+      </div>
+      <p class="copyright">&copy; 2026 Love Connects — Cupid Land. Crafted with heart.</p>
+    </div>
+  </footer>
+
+  <!-- Tinder "It's a Match!" Overlay -->
+  <div class="match-overlay" id="matchOverlay" hidden>
+    <div class="match-box" role="dialog" aria-modal="true" aria-labelledby="matchHeading">
+      <p class="eyebrow" style="color: #F4EAD8;">Mutual Spark Detected</p>
+      <h2 class="match-script" id="matchHeading">It’s a Match!</h2>
+      <p id="matchSubtext">You and Claire both sent a Cupid Arrow.</p>
+
+      <div class="match-avatars">
+        <div class="match-circle">You</div>
+        <div class="match-circle" id="matchedInitial">C</div>
+      </div>
+
+      <form class="icebreaker-form" id="matchIcebreakerForm">
+        <input type="text" id="icebreakerInput" placeholder="Send a sweet first message..." required />
+        <button type="submit" class="btn btn-gold">Send</button>
+      </form>
+      <button type="button" class="keep-swiping-btn" id="keepSwipingBtn">Keep Swiping</button>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="chatDrawer" hidden>
+    <aside class="drawer-panel" aria-label="Matches and Messages">
+      <div class="drawer-header">
+        <h3>Matches &amp; Sparks</h3>
+        <button class="icon-close" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
+      </div>
+
+      <div class="drawer-matches-strip" id="matchesStrip"></div>
+      <div class="chat-feed" id="chatFeed"></div>
+
+      <div class="quick-date-prompts" id="quickDatePrompts">
+        <button type="button" class="quick-prompt-chip" data-msg="Burgers &amp; French fries this weekend?">🍟 Burgers &amp; Fries?</button>
+        <button type="button" class="quick-prompt-chip" data-msg="Espresso &amp; bookshop this Sunday?">☕ Coffee &amp; Books?</button>
+        <button type="button" class="quick-prompt-chip" data-msg="Sunset walk + gelato later?">🌅 Sunset Walk?</button>
+      </div>
+
+      <form class="chat-input-bar" id="drawerChatForm">
+        <input type="text" id="drawerChatInput" placeholder="Write a message..." required />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Founding Member Pass Modal -->
+  <div class="modal-backdrop" id="passModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-close" style="position:absolute;top:1rem;right:1.2rem;" id="closeModal" aria-label="Close modal">&times;</button>
+      <span class="eyebrow">Limited Cohort</span>
+      <h3 id="modalTitle">Claim Your Cupid Land Pass</h3>
+      <p>Enter your details to reserve early access and receive your verified Founding Member badge.</p>
+
+      <form id="inviteForm" novalidate>
+        <div class="form-field">
+          <label for="memberName">First Name</label>
+          <input type="text" id="memberName" placeholder="e.g. Clara" required />
+        </div>
+        <div class="form-field">
+          <label for="memberEmail">Email Address</label>
+          <input type="email" id="memberEmail" placeholder="clara@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="memberIntention">What are you looking for?</label>
+          <select id="memberIntention">
+            <option value="long-term">A meaningful long-term partnership</option>
+            <option value="slow-burn">Slow-burn romance &amp; deep connection</option>
+            <option value="creative">A creative muse &amp; adventure partner</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Reserve My Pass</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/voice-data.js"></script>
+  <script src="assets/js/voice-engine.js"></script>
+
+  <script>
+    const { playProfileVoice, stopAllVoicePlayback } = window.CupidVoiceEngine;
+
+    const PROFILES = [
+      {
+        id: "Claire",
+        name: "Claire, 18",
+        initial: "C",
+        role: "Nurse • 2 km away",
+        compatibility: "97% Cupid Match",
+        category: "foodie",
+        vibeLabel: "Burgers & French Fries",
+        slides: [
+          {
+            caption: "01 / Playing Valorant with Friends",
+            image: "",
+            gradient: "linear-gradient(155deg, #9E1B32 0%, #590A19 100%)"
+          },
+          {
+            caption: "02 / Loves Sketching",
+            image: "",
+            gradient: "linear-gradient(155deg, #7C1327 0%, #2D050D 100%)"
+          },
+          {
+            caption: "03 / Watching Movies at Home",
+            image: "",
+            gradient: "linear-gradient(155deg, #B52A43 0%, #6E0D20 100%)"
+          }
+        ],
+        quote: "“French fries, secondhand art books, and debating which film soundtrack wins all time.”",
+        tags: ["Valorant Duo", "Sketchbook Lover", "Movie Nights"],
+        autoReply: "You already know the way to my heart! French fries?"
+      },
+      {
+        id: "tony",
+        name: "Tony, 19",
+        initial: "T",
+        role: "Engineer & Robotics Enthusiast • 4 km away",
+        compatibility: "95% Cupid Match",
+        category: "creative",
+        vibeLabel: "Craft & Robotics",
+        slides: [
+          {
+            caption: "01 / Robotics Lab Build",
+            image: "",
+            gradient: "linear-gradient(155deg, #B52A43 0%, #6E0D20 100%)"
+          },
+          {
+            caption: "02 / Acoustic Sessions",
+            image: "",
+            gradient: "linear-gradient(155deg, #8A152B 0%, #3E0611 100%)"
+          }
+        ],
+        quote: "“Building things like building people for other people.”",
+        tags: ["Robotics Builder", "Live Acoustic", "Night Markets"],
+        autoReply: "Fresh tiramisu batch just came out of the fridge—when are you free?"
+      },
+      {
+        id: "peter",
+        name: "Peter, 21",
+        initial: "P",
+        role: "Botanical Ceramicist • 1.5 km away",
+        compatibility: "98% Cupid Match",
+        category: "outdoors",
+        vibeLabel: "Sunset & Outdoors",
+        slides: [
+          {
+            caption: "01 / Swinging at Sunset",
+            image: "",
+            gradient: "linear-gradient(155deg, #8A152B 0%, #420612 100%)"
+          },
+          {
+            caption: "02 / Pottery Wheel",
+            image: "",
+            gradient: "linear-gradient(155deg, #A31D36 0%, #520917 100%)"
+          },
+          {
+            caption: "03 / Gelato Runs",
+            image: "",
+            gradient: "linear-gradient(155deg, #6E0D20 0%, #2B040C 100%)"
+          }
+        ],
+        quote: "“Even spiderman weakness is jealousy. Rain drops keep falling on my head.”",
+        tags: ["Ceramics", "Sunset Walks", "Film Photography"],
+        autoReply: "Sunset walk + gelato sounds like a dream plan. Count me in!"
+      },
+      {
+        id: "julian",
+        name: "Julian, 20",
+        initial: "J",
+        role: "Sound Engineer & Vinyl DJ • 3 km away",
+        compatibility: "94% Cupid Match",
+        category: "nightlife",
+        vibeLabel: "Vinyl & Cocktails",
+        slides: [
+          {
+            caption: "01 / Analog Listening Bar",
+            image: "",
+            gradient: "linear-gradient(155deg, #6E0D20 0%, #26030A 100%)"
+          },
+          {
+            caption: "02 / Espresso Martinis",
+            image: "",
+            gradient: "linear-gradient(155deg, #9E1B32 0%, #4D0815 100%)"
+          }
+        ],
+        quote: "“Warm soul records, dim candlelight, and trading our top three road-trip songs.”",
+        tags: ["Analog Vinyl", "Craft Cocktails", "Night Owl"],
+        autoReply: "I already have the playlist queued up for Friday night!"
+      },
+      {
+        id: "yzza",
+        name: "Yzza, 18",
+        initial: "Y",
+        role: "Editorial Florist • 2.5 km away",
+        compatibility: "96% Cupid Match",
+        category: "coffee",
+        vibeLabel: "Coffee & Books",
+        slides: [
+          {
+            caption: "01 / Morning Flower Market",
+            image: "",
+            gradient: "linear-gradient(155deg, #AD223B 0%, #5C0B1A 100%)"
+          },
+          {
+            caption: "02 / Corner Café Table",
+            image: "",
+            gradient: "linear-gradient(155deg, #7D1226 0%, #36040E 100%)"
+          }
+        ],
+        quote: "“A handwritten note tucked inside a book and an iced oat cortado before noon.”",
+        tags: ["Botanicals", "Poetry", "Oat Cortados"],
+        autoReply: "Oat cortado + bookstore browsing? Literally my favorite weekend combo."
+      },
+      {
+        id: "farrel",
+        name: "Farrel, 18",
+        initial: "F",
+        role: "Dancer • 5 km away",
+        compatibility: "93% Cupid Match",
+        category: "creative",
+        vibeLabel: "Craft & Arts",
+        slides: [
+          {
+            caption: "01 / Dance Studio Sessions",
+            image: "",
+            gradient: "linear-gradient(155deg, #91172E 0%, #3F0510 100%)"
+          },
+          {
+            caption: "02 / 35mm Night Shoots",
+            image: "",
+            gradient: "linear-gradient(155deg, #6E0D20 0%, #240208 100%)"
+          }
+        ],
+        quote: "“Whether midnight street tacos beat a five-course tasting menu—spoiler: tacos win.”",
+        tags: ["Dance Choreography", "35mm Film", "Street Food"],
+        autoReply: "Street Foods > Fine Dining. Let’s hit the town after the gallery stroll!"
+      }
+    ];
+
+    const VIBE_DATA = {
+      candlelight: {
+        badge: "Evening Ritual • Intimate & Warm",
+        title: "Candlelight & Vinyl Listening Table",
+        description: "A corner booth with warm analog records spinning soul classics, handwritten tasting menus, and unhurried conversation.",
+        prompt: "“Pick one album you’d play on repeat for a cross-country night drive—and tell me why.”"
+      },
+      sunday: {
+        badge: "Morning Ritual • Cozy & Curious",
+        title: "Sunday Espresso & Independent Bookshop",
+        description: "Meet over oat cortados, then each choose one paperback under $20 to gift the other before parting ways.",
+        prompt: "“What’s a book or movie you wish you could experience for the very first time again?”"
+      },
+      golden: {
+        badge: "Sunset Ritual • Breezy & Scenic",
+        title: "Golden Hour Rooftop Aperitivo",
+        description: "Watch the skyline turn amber over citrus spritzes, acoustic sets, and effortless first-date laughter.",
+        prompt: "“What small everyday moment instantly puts you in a good mood?”"
+      },
+      gallery: {
+        badge: "After-Hours • Creative & Playful",
+        title: "Midnight Gallery Stroll & Gelato",
+        description: "Wander late-night contemporary exhibits, invent backstories for abstract paintings, and grab gelato afterward.",
+        prompt: "“If we had to heist one harmless object from a museum just for our living room, what is it?”"
+      }
+    };
+
+    // App State
+    let currentIndex = 0;
+    let slideIndex = 0;
+    let historyStack = [];
+    let heartStamps = 1;
+    let latestMatchedProfile = null;
+    let activeChatId = PROFILES[0].id;
+
+    const matches = [
+      {
+        ...PROFILES[0],
+        messages: [
+          { sender: "them", text: "Hey! Loved your vibe on Cupid Land. What’s your go-to Sunday coffee or snack order?" }
+        ]
+      }
+    ];
+
+    // DOM References
+    const activeCardHost = document.getElementById("activeCardHost");
+    const feedbackEl = document.getElementById("deckFeedback");
+    const stampRow = document.getElementById("stampRow");
+    const stampCounter = document.getElementById("stampCounter");
+    const stampCaption = document.getElementById("stampCaption");
+    const matchBadgeCount = document.getElementById("matchBadgeCount");
+
+    function renderStampCard() {
+      stampRow.innerHTML = "";
+      for (let i = 1; i <= 6; i++) {
+        const slot = document.createElement("div");
+        slot.className = "stamp-slot" + (i <= heartStamps ? " filled" : "");
+        slot.innerHTML = "&#9829;";
+        stampRow.appendChild(slot);
+      }
+      stampCounter.textContent = `${heartStamps} / 6 Hearts`;
+      if (heartStamps >= 6) {
+        stampCaption.textContent = "Unlocked! Your profile now has Priority Cupid Spotlight.";
+      } else {
+        const remaining = 6 - heartStamps;
+        stampCaption.textContent = `Send ${remaining} more Cupid ${remaining === 1 ? "Arrow" : "Arrows"} to unlock a Priority Super Boost!`;
+      }
+    }
+
+    function addHeartStamp() {
+      if (heartStamps < 6) {
+        heartStamps++;
+        renderStampCard();
+      }
+    }
+
+    // Render Draggable Tinder Card + Photo Carousel + Spoken AI Voice
+    function renderActiveCard() {
+      stopAllVoicePlayback();
+      const profile = PROFILES[currentIndex];
+      const voiceConfig = (window.CUPID_VOICES && window.CUPID_VOICES[profile.id]) || {};
+      const voiceTitle = voiceConfig.voiceTitle || "Voice Note";
+      const currentSlide = profile.slides[slideIndex] || profile.slides[0];
+      const visualBackground = currentSlide.image
+        ? `linear-gradient(to top, rgba(35, 18, 22, 0.85) 10%, rgba(35, 18, 22, 0.15) 60%), url('${currentSlide.image}') center/cover no-repeat`
+        : currentSlide.gradient;
+
+      activeCardHost.innerHTML = `
+        <article class="profile-card" id="swipeCard">
+          <div class="swipe-badge like" id="badgeLike">LIKE</div>
+          <div class="swipe-badge nope" id="badgeNope">NOPE</div>
+          <div class="swipe-badge super" id="badgeSuper">SUPER STAR</div>
+
+          <div class="card-visual" style="background: ${visualBackground}">
+            <div class="photo-bars" style="grid-template-columns: repeat(${profile.slides.length}, 1fr)">
+              ${profile.slides.map((_, idx) => `<div class="photo-bar ${idx === slideIndex ? "active" : ""}"></div>`).join("")}
+            </div>
+
+            <div class="photo-tap-zones">
+              <div class="tap-zone" id="tapPrevSlide" title="Previous photo"></div>
+              <div class="tap-zone" id="tapNextSlide" title="Next photo"></div>
+            </div>
+
+            <div class="card-top-row">
+              <span class="verified-tag"><span class="online-dot"></span> Active Now</span>
+              <span class="match-score">${profile.compatibility}</span>
+            </div>
+
+            <div class="card-identity">
+              <div class="slide-caption">${currentSlide.caption}</div>
+              <h2>${profile.name}</h2>
+              <p>${profile.role}</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="voice-prompt" id="voicePromptBox">
+              <button type="button" class="play-voice-btn" id="playVoiceBtn" aria-label="Play AI voice prompt">&#9654;</button>
+              <div class="voice-meta">
+                <span class="voice-label">${voiceTitle} (AI Voice)</span>
+                <div class="waveform" aria-hidden="true">
+                  <span style="height:7px"></span>
+                  <span style="height:14px"></span>
+                  <span style="height:6px"></span>
+                  <span style="height:15px"></span>
+                  <span style="height:10px"></span>
+                  <span style="height:13px"></span>
+                  <span style="height:8px"></span>
+                  <span style="height:12px"></span>
+                  <span style="height:9px"></span>
+                  <span style="height:14px"></span>
+                </div>
+              </div>
+            </div>
+            <p class="prompt-quote">${profile.quote}</p>
+            <div class="tag-list">
+              ${profile.tags.map(t => `<span>${t}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+
+      // Photo Carousel Tap Listeners
+      document.getElementById("tapPrevSlide").addEventListener("click", e => {
+        e.stopPropagation();
+        slideIndex = (slideIndex - 1 + profile.slides.length) % profile.slides.length;
+        renderActiveCard();
+      });
+
+      document.getElementById("tapNextSlide").addEventListener("click", e => {
+        e.stopPropagation();
+        slideIndex = (slideIndex + 1) % profile.slides.length;
+        renderActiveCard();
+      });
+
+      // Spoken AI Voice Note Toggle
+      const playBtn = document.getElementById("playVoiceBtn");
+      const voiceBox = document.getElementById("voicePromptBox");
+      const firstName = profile.name.split(",")[0];
+
+      function resetVoiceUI() {
+        voiceBox.classList.remove("playing");
+        playBtn.innerHTML = "&#9654;";
+        feedbackEl.textContent = "Drag card left/right, tap photo edges for slides, or use arrow keys";
+      }
+
+      playBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        const isNowPlaying = !voiceBox.classList.contains("playing");
+
+        if (isNowPlaying) {
+          voiceBox.classList.add("playing");
+          playBtn.innerHTML = "&#10074;&#10074;";
+          feedbackEl.textContent = `Speaking ${firstName}’s AI voice note...`;
+          playProfileVoice(profile, resetVoiceUI);
+        } else {
+          stopAllVoicePlayback();
+          resetVoiceUI();
+        }
+      });
+
+      attachPointerSwipe(document.getElementById("swipeCard"));
+    }
+
+    // Pointer Drag Gesture Physics (Tinder-like Tilt + Stamp Opacity)
+    function attachPointerSwipe(card) {
+      let startX = 0;
+      let deltaX = 0;
+      let isDragging = false;
+
+      const badgeLike = document.getElementById("badgeLike");
+      const badgeNope = document.getElementById("badgeNope");
+
+      card.addEventListener("pointerdown", e => {
+        if (e.target.closest("button")) return;
+        isDragging = true;
+        startX = e.clientX;
+        card.classList.add("dragging");
+      });
+
+      window.addEventListener("pointermove", e => {
+        if (!isDragging) return;
+        deltaX = e.clientX - startX;
+        const rotate = deltaX * 0.05;
+        card.style.transform = `translateX(${deltaX}px) rotate(${rotate}deg)`;
+
+        const strength = Math.min(Math.abs(deltaX) / 110, 1);
+        if (deltaX > 15) {
+          badgeLike.style.opacity = strength;
+          badgeNope.style.opacity = 0;
+        } else if (deltaX < -15) {
+          badgeNope.style.opacity = strength;
+          badgeLike.style.opacity = 0;
+        } else {
+          badgeLike.style.opacity = 0;
+          badgeNope.style.opacity = 0;
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove("dragging");
+
+        if (deltaX > 105) {
+          triggerSwipe("right");
+        } else if (deltaX < -105) {
+          triggerSwipe("left");
+        } else {
+          card.style.transform = "";
+          badgeLike.style.opacity = 0;
+          badgeNope.style.opacity = 0;
+        }
+        deltaX = 0;
+      });
+    }
+
+    function triggerSwipe(type) {
+      const card = document.getElementById("swipeCard");
+      if (!card) return;
+
+      stopAllVoicePlayback();
+      const profile = PROFILES[currentIndex];
+      historyStack.push(currentIndex);
+
+      if (type === "right") {
+        document.getElementById("badgeLike").style.opacity = 1;
+        card.style.transform = "translateX(140%) rotate(16deg)";
+        card.style.opacity = "0";
+        addHeartStamp();
+        registerMutualMatch(profile, false);
+      } else if (type === "super") {
+        document.getElementById("badgeSuper").style.opacity = 1;
+        card.style.transform = "translateY(-130%) scale(1.04)";
+        card.style.opacity = "0";
+        addHeartStamp();
+        registerMutualMatch(profile, true);
+      } else {
+        document.getElementById("badgeNope").style.opacity = 1;
+        card.style.transform = "translateX(-140%) rotate(-16deg)";
+        card.style.opacity = "0";
+        feedbackEl.textContent = `Passed on ${profile.name.split(",")[0]}.`;
+      }
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % PROFILES.length;
+        slideIndex = 0;
+        renderActiveCard();
+      }, 280);
+    }
+
+    function registerMutualMatch(profile, isSuper) {
+      const firstName = profile.name.split(",")[0];
+      feedbackEl.textContent = isSuper
+        ? `Super Star sent to ${firstName}! Instant Match!`
+        : `You sparked with ${firstName}!`;
+
+      if (!matches.some(m => m.id === profile.id)) {
+        matches.unshift({
+          ...profile,
+          messages: [{ sender: "them", text: profile.autoReply }]
+        });
+        matchBadgeCount.textContent = matches.length;
+      }
+
+      latestMatchedProfile = profile;
+      activeChatId = profile.id;
+
+      document.getElementById("matchSubtext").textContent = isSuper
+        ? `${firstName} loved your Super Cupid Star!`
+        : `You and ${firstName} both sent a Cupid Arrow.`;
+      document.getElementById("matchedInitial").textContent = profile.initial;
+      document.getElementById("matchOverlay").hidden = false;
+    }
+
+    // Action Dock Buttons + Keyboard Shortcuts
+    document.getElementById("btnLike").addEventListener("click", () => triggerSwipe("right"));
+    document.getElementById("btnPass").addEventListener("click", () => triggerSwipe("left"));
+    document.getElementById("btnSuper").addEventListener("click", () => triggerSwipe("super"));
+    document.getElementById("btnRewind").addEventListener("click", () => {
+      if (historyStack.length === 0) {
+        feedbackEl.textContent = "Already at the start of your Cupid deck.";
+        return;
+      }
+      currentIndex = historyStack.pop();
+      slideIndex = 0;
+      renderActiveCard();
+      feedbackEl.textContent = "Rewound previous profile.";
+    });
+
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById("matchOverlay").hidden) return;
+      if (e.key === "ArrowRight") triggerSwipe("right");
+      if (e.key === "ArrowLeft") triggerSwipe("left");
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        triggerSwipe("super");
+      }
+    });
+
+    //  Match Celebration Overlay Controls
+    const matchOverlay = document.getElementById("matchOverlay");
+    document.getElementById("keepSwipingBtn").addEventListener("click", () => {
+      matchOverlay.hidden = true;
+    });
+
+    document.getElementById("matchIcebreakerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("icebreakerInput");
+      const text = input.value.trim();
+      if (!text || !latestMatchedProfile) return;
+
+      const thread = matches.find(m => m.id === latestMatchedProfile.id);
+      if (thread) {
+        thread.messages.push({ sender: "me", text });
+      }
+      input.value = "";
+      matchOverlay.hidden = true;
+      openChatDrawer(latestMatchedProfile.id);
+    });
+
+    //  Slide-Over Matches & Chat Drawer
+    const chatDrawer = document.getElementById("chatDrawer");
+    const matchesStrip = document.getElementById("matchesStrip");
+    const chatFeed = document.getElementById("chatFeed");
+
+    function openChatDrawer(selectedId = activeChatId) {
+      activeChatId = selectedId;
+      renderDrawer();
+      chatDrawer.hidden = false;
+    }
+
+    function renderDrawer() {
+      matchesStrip.innerHTML = matches.map(m => `
+        <button type="button" class="match-pill-btn ${m.id === activeChatId ? "active" : ""}" data-chat-id="${m.id}">
+          <span class="match-pill-avatar" style="background:${m.slides[0].gradient}">${m.initial}</span>
+          <span>${m.name.split(",")[0]}</span>
+        </button>
+      `).join("");
+
+      matchesStrip.querySelectorAll(".match-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeChatId = btn.dataset.chatId;
+          renderDrawer();
+        });
+      });
+
+      const activeThread = matches.find(m => m.id === activeChatId) || matches[0];
+      chatFeed.innerHTML = activeThread.messages.map(msg => `
+        <div class="chat-bubble ${msg.sender}">${msg.text}</div>
+      `).join("");
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    function sendMessageToActiveThread(text) {
+      const activeThread = matches.find(m => m.id === activeChatId);
+      if (!activeThread || !text.trim()) return;
+      activeThread.messages.push({ sender: "me", text: text.trim() });
+      renderDrawer();
+
+      setTimeout(() => {
+        activeThread.messages.push({ sender: "them", text: activeThread.autoReply });
+        renderDrawer();
+      }, 650);
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", () => openChatDrawer());
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      chatDrawer.hidden = true;
+    });
+    chatDrawer.addEventListener("click", e => {
+      if (e.target === chatDrawer) chatDrawer.hidden = true;
+    });
+
+    document.getElementById("drawerChatForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("drawerChatInput");
+      sendMessageToActiveThread(input.value);
+      input.value = "";
+    });
+
+    document.querySelectorAll(".quick-prompt-chip").forEach(chip => {
+      chip.addEventListener("click", () => sendMessageToActiveThread(chip.dataset.msg));
+    });
+
+    
+    const exploreGrid = document.getElementById("exploreGrid");
+    function renderExploreGrid(filter = "all") {
+      const filtered = filter === "all" ? PROFILES : PROFILES.filter(p => p.category === filter);
+      exploreGrid.innerHTML = filtered.map(p => `
+        <article class="explore-card">
+          <div>
+            <div class="explore-card-top">
+              <div class="avatar-monogram" style="background:${p.slides[0].gradient}">${p.initial}</div>
+              <span class="vibe-pill">${p.vibeLabel}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <p class="explore-meta">${p.role}</p>
+            <p class="explore-bio">${p.quote}</p>
+          </div>
+          <div class="explore-card-actions">
+            <button type="button" class="btn btn-outline" data-preview-id="${p.id}">Load in Deck</button>
+            <button type="button" class="btn btn-primary" data-spark-id="${p.id}">Send Arrow</button>
+          </div>
+        </article>
+      `).join("");
+
+      exploreGrid.querySelectorAll("[data-preview-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = PROFILES.findIndex(p => p.id === btn.dataset.previewId);
+          if (idx !== -1) {
+            currentIndex = idx;
+            slideIndex = 0;
+            renderActiveCard();
+            document.getElementById("swipe-studio").scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      exploreGrid.querySelectorAll("[data-spark-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const profile = PROFILES.find(p => p.id === btn.dataset.sparkId);
+          if (profile) {
+            addHeartStamp();
+            registerMutualMatch(profile, false);
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderExploreGrid(chip.dataset.filter);
+      });
+    });
+
+    // 8. Date Itinerary Concierge
+    const vibeOutput = document.getElementById("vibeOutput");
+    function renderVibe(key) {
+      const item = VIBE_DATA[key];
+      vibeOutput.innerHTML = `
+        <span class="vibe-badge">${item.badge}</span>
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+        <div class="vibe-prompt-box">${item.prompt}</div>
+      `;
+    }
+
+    document.querySelectorAll(".vibe-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".vibe-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderVibe(chip.dataset.vibe);
+      });
+    });
+
+    // 9. Founding Member Pass Modal
+    const passModal = document.getElementById("passModal");
+    document.querySelectorAll('[data-open-modal="pass"]').forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        passModal.hidden = false;
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", () => {
+      passModal.hidden = true;
+    });
+    passModal.addEventListener("click", e => {
+      if (e.target === passModal) passModal.hidden = true;
+    });
+
+    document.getElementById("inviteForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("memberName").value.trim();
+      const email = document.getElementById("memberEmail").value.trim();
+      const status = document.getElementById("formStatus");
+
+      if (!name || !email.includes("@")) {
+        status.textContent = "Please enter your first name and a valid email address.";
+        return;
+      }
+      status.textContent = `Welcome to Cupid Land, ${name}! Your Founding Pass invite is on its way to ${email}.`;
+      e.target.reset();
+    });
+
+    // Initialize All Interactive Modules
+    renderStampCard();
+    renderActiveCard();
+    renderExploreGrid("all");
+    renderVibe("candlelight");
+  </script>
+</body>
+</html>
